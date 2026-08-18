@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#135dff" />
+    <meta name="description" content="Corte, barba e cuidado no detalhe. Agende seu horário na Viks Man, em Betim/MG." />
+    <meta property="og:title" content="Viks Man — Barbearia em Betim" />
+    <meta property="og:description" content="Corte preciso. Presença em dia." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Viks Man — Barbearia em Betim</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("viks-theme");
+          if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
