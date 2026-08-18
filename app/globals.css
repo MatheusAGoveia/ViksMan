@@ -224,18 +224,19 @@ h1 em {
   width: 42px;
   height: 42px;
   background: var(--ink);
-  color: white;
+  color: var(--paper);
   font-size: 18px;
-  transition: transform .25s ease;
+  transition: transform .25s ease, background .25s ease, color .25s ease;
 }
 
 .primary-cta:hover {
   background: var(--ink);
-  color: white;
+  color: var(--paper);
 }
 
 .primary-cta:hover .arrow {
   background: var(--blue);
+  color: white;
   transform: rotate(45deg);
 }
 
