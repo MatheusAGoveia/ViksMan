@@ -35,7 +35,7 @@ h1 em { color: var(--blue); font-family: Georgia, 'Times New Roman', serif; font
 .scroll-cue { position: absolute; left: clamp(24px, 4vw, 72px); bottom: 28px; display: flex; align-items: center; gap: 14px; font-size: 9px; text-transform: uppercase; letter-spacing: .18em; }
 .scroll-cue i { width: 48px; height: 1px; background: var(--ink); }
 @media (max-width: 760px) { .nav { grid-template-columns: 1fr auto; height: 76px; } .nav-links { display: none; } .brand img { width: 50px; } .hero-content { padding-top: 14vh; } h1 { font-size: clamp(56px, 18vw, 92px); line-height: .85; } .hero-bottom { display: block; margin-top: 48px; } .hero-bottom p { max-width: 290px; } .primary-cta { margin-top: 28px; } .hero::after { width: 520px; right: -76%; bottom: -24%; } .hero-index, .scroll-cue { display: none; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 
 .section-pad { padding: clamp(90px, 12vw, 180px) clamp(24px, 6vw, 110px); }
 .section-label { display: flex; gap: 15px; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: .18em; }
@@ -166,8 +166,10 @@ footer > p:last-child { justify-self: end; }
 :root[data-theme="dark"] .map-frame { background: #1f2023; }
 
 @supports (animation-timeline: view()) {
-  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 5% cover 27%; }
-  @keyframes reveal { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .reveal { animation: scroll-fade linear both; animation-timeline: view(); animation-range: entry 4% exit 96%; }
+  @keyframes scroll-fade { 0% { opacity: 0; transform: translateY(24px); } 14%, 84% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-16px); } }
+  .hero-content, .hero-index, .scroll-cue { animation: hero-scroll-fade linear both; animation-timeline: scroll(root); animation-range: 0 74vh; }
+  @keyframes hero-scroll-fade { 0%, 64% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-22px); } }
   .work-orbit { animation: orbit linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
   @keyframes orbit { from { transform: rotate(-8deg) scale(.82); } to { transform: rotate(9deg) scale(1.08); } }
 }
