@@ -1,5 +1,10 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 const bookingUrl = "https://sites.appbarber.com.br/links/viksman";
 const instagramUrl = "https://www.instagram.com/viksbarbearia/";
+const mapsUrl = "https://www.google.com/maps/search/?api=1&query=-19.96053886%2C-44.20162582";
 
 const featuredServices = [
   { number: "01", name: "Corte", price: "R$ 40", note: "Tesoura ou máquina. Sempre no detalhe." },
@@ -16,6 +21,24 @@ const allServices = [
 ];
 
 export default function Home() {
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const saved = localStorage.getItem("viks-theme");
+    const initial = saved === "dark" || saved === "light"
+      ? saved
+      : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    setTheme(initial);
+    document.documentElement.dataset.theme = initial;
+  }, []);
+
+  function toggleTheme() {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("viks-theme", next);
+  }
+
   return (
     <main>
       <section className="hero" id="inicio">
@@ -25,13 +48,19 @@ export default function Home() {
             <span>MAN</span>
           </a>
           <div className="nav-links">
+            <a href="#barbeiros">Barbeiros</a>
             <a href="#servicos">Serviços</a>
             <a href="#assina">AssinaViks</a>
             <a href="#local">Local</a>
           </div>
-          <a className="nav-cta" href={bookingUrl} target="_blank" rel="noreferrer">
-            Agendar <span aria-hidden="true">↗</span>
-          </a>
+          <div className="nav-actions">
+            <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Ativar modo ${theme === "light" ? "escuro" : "claro"}`} aria-pressed={theme === "dark"}>
+              <span aria-hidden="true">{theme === "light" ? "◐" : "○"}</span>
+            </button>
+            <a className="nav-cta" href={bookingUrl} target="_blank" rel="noreferrer">
+              Agendar <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </nav>
 
         <div className="hero-index" aria-hidden="true">01</div>
@@ -66,8 +95,40 @@ export default function Home() {
         <div className="blue-rule reveal"><span>VIKS MAN · BETIM · DESDE SEMPRE NO DETALHE</span></div>
       </section>
 
+      <section className="barbers section-pad" id="barbeiros">
+        <div className="barbers-head reveal">
+          <div className="section-label"><span>03</span> QUEM SEGURA A MÁQUINA</div>
+          <h2>Duas cadeiras.<br /><em>Seu barbeiro.</em></h2>
+          <p>Escolha com quem você quer cortar e encontre seu horário no sistema da Viks.</p>
+        </div>
+        <div className="barber-grid">
+          <article className="barber-card barber-victor reveal">
+            <div className="barber-stripe" aria-hidden="true" />
+            <span className="chair">CADEIRA 01</span>
+            <div className="barber-initial" aria-hidden="true">V</div>
+            <div className="barber-info">
+              <p>BARBEIRO · VIKS MAN</p>
+              <h3>Victor</h3>
+              <span>Corte · barba · acabamento</span>
+              <a href={bookingUrl} target="_blank" rel="noreferrer">Agendar com Victor <b>↗</b></a>
+            </div>
+          </article>
+          <article className="barber-card barber-bruno reveal">
+            <div className="barber-stripe" aria-hidden="true" />
+            <span className="chair">CADEIRA 02</span>
+            <div className="barber-initial" aria-hidden="true">B</div>
+            <div className="barber-info">
+              <p>BARBEIRO · VIKS MAN</p>
+              <h3>Bruno</h3>
+              <span>Corte · barba · acabamento</span>
+              <a href={bookingUrl} target="_blank" rel="noreferrer">Agendar com Bruno <b>↗</b></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="work-statement" aria-label="Filosofia de trabalho">
-        <div className="work-number">03</div>
+        <div className="work-number">04</div>
         <div className="work-word work-word-one">FORMA</div>
         <div className="work-orbit" aria-hidden="true"><span>VKS</span></div>
         <div className="work-word work-word-two">FUNÇÃO</div>
@@ -76,7 +137,7 @@ export default function Home() {
 
       <section className="services section-pad" id="servicos">
         <div className="section-head reveal">
-          <div className="section-label"><span>04</span> SERVIÇOS</div>
+          <div className="section-label"><span>05</span> SERVIÇOS</div>
           <h2>O essencial,<br /><em>bem feito.</em></h2>
           <p>Escolha o ponto de partida. Os detalhes a gente resolve na cadeira.</p>
         </div>
@@ -102,7 +163,7 @@ export default function Home() {
 
       <section className="membership" id="assina">
         <div className="membership-top reveal">
-          <div className="section-label light"><span>05</span> ASSINAVIKS</div>
+          <div className="section-label light"><span>06</span> ASSINAVIKS</div>
           <p>4X POR MÊS · SEGUNDA A QUINTA</p>
         </div>
         <div className="membership-title reveal">
@@ -124,13 +185,13 @@ export default function Home() {
       </section>
 
       <section className="location section-pad" id="local">
-        <div className="section-label reveal"><span>06</span> ONDE ENCONTRAR</div>
+        <div className="section-label reveal"><span>07</span> ONDE ENCONTRAR</div>
         <div className="location-grid">
           <div className="location-title reveal">
             <p>VIKS MAN / VIKS BARBEARIA</p>
             <h2>Rua do Rosário,<br /><em>497.</em></h2>
             <p className="district">Angola · Betim / MG</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Rua+do+Ros%C3%A1rio+497+Angola+Betim+MG" target="_blank" rel="noreferrer">Abrir no mapa <span>↗</span></a>
+            <a href={mapsUrl} target="_blank" rel="noreferrer">Abrir no mapa <span>↗</span></a>
           </div>
           <div className="hours reveal">
             <p className="mini-title">HORÁRIOS</p>
@@ -139,6 +200,10 @@ export default function Home() {
             <div className="amenities"><span>Estacionamento</span><span>Wi-Fi</span><span>Acessibilidade</span><span>Atendimento infantil</span></div>
           </div>
         </div>
+        <a className="map-frame reveal" href={mapsUrl} target="_blank" rel="noreferrer" aria-label="Abrir localização da Viks Man no Google Maps">
+          <iframe src="https://www.google.com/maps?q=-19.96053886,-44.20162582&z=16&output=embed" title="Localização da Viks Man em Betim" loading="lazy" referrerPolicy="no-referrer-when-downgrade" tabIndex={-1} />
+          <span>VIKS MAN · -19.96053886, -44.20162582 <b>ABRIR MAPA ↗</b></span>
+        </a>
       </section>
 
       <section className="final-cta">
