@@ -197,7 +197,7 @@ export default function Home() {
             <p className="mini-title">HORÁRIOS</p>
             <div><span>Segunda — sexta</span><strong>09h — 20h</strong></div>
             <div><span>Sábado</span><strong>08h — 18h</strong></div>
-            <div className="amenities"><span>Estacionamento</span><span>Wi-Fi</span><span>Acessibilidade</span><span>Atendimento infantil</span></div>
+            <div className="amenities"><span>Wi-Fi</span><span>Acessibilidade</span><span>Atendimento infantil</span></div>
           </div>
         </div>
         <a className="map-frame reveal" href={mapsUrl} target="_blank" rel="noreferrer" aria-label="Abrir localização da Viks Man no Google Maps">
